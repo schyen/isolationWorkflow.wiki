@@ -97,14 +97,14 @@ The alignment will automatically pop up as an HTML file in your web browser, wit
 * a strain that is different from others, ONLY because of Ns may have poor sequence quality and you should consider redoing the sequencing for that isolate.
 
 ```{r, echo = TRUE, eval = FALSE}
-# supply more than one alignement to save time
+# supply more than one fasta to align to save time
 choose_alignment(lib_path = "/path/to/strain/library", 
                  lib_file = 'mystrainlibrary.csv', 
                  blast_file = "/include/path/if/necessary/blast_result.csv",
-                 fasta_path = "/path/to/alignment/files",
-                 fastatoalign = c("species1.clustal_num",
-                               "species2.clustal_num",
-                               "species3.clustal_num"))
+                 fasta_path = "/path/to/species/fasta/files",
+                 fastatoalign = c("species1.fasta",
+                               "species2.fasta",
+                               "species3.fasta"))
 ```
 *****************
 # Concluding remarks
