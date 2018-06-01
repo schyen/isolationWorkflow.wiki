@@ -87,17 +87,12 @@ gen _strainlib(blast_file = "/include/path/if/necessary/blast_result.csv",
                lib_path = "/path/to/strain/library", 
                lib_file = "mystrainlibrary.csv", lib_name = NULL)
 ```
-*****************
-# 5) Sequence alignment using EMBL Clustal Omega
-Use EMBL's [Clustal Omega](https://www.ebi.ac.uk/Tools/msa/clustalo/) tool, specifying "DNA" as the type of sequence entered. Download the alignment result.
-Note: EMBL's tool does not allow duplicate strain names!
-
 
 *****************
-# 6) Update strain library based on alignment results
-Once you have downloaded your alignment files, you can choose which strains you want to add to your strain library. If all your alignment files are in the same folder, you can supply more than file at once to save you time. Examine the alignments and decide which strains you want to add to your library. I prefer to open my alignment files in a seperate text editor, like notepad++, for easier viewing. Alternatively, you can choose to view them in the R console by setting `viewinR = TRUE`, however, there are print limits to R, so part of the document may be cut off.
+# 5) Align redundant species and update strain library
+This steps aligns the sequences of isolates that were classified as the same species, and allows you to pick which isolates you want to add to the library. Alignment is done using `AlignSeqs()` in the R package, `DECIPHER`.
 
-The alignment file highlights an asterix (`*`) when sequences are identical at that base postion, and leaves a blank when at least one sequence differs at that base. When choosing which strains to keep, consider the following:
+The alignment will automatically pop up as an HTML file in your web browser, with the nucleotides colour-coded to help identify any mis-matches.The alignemnt file is automatically saved in the same location as the fasta file that was aligned. When choosing which strains to keep, consider the following:
 * is the difference due to an N? if so, then you don't have enough information to say the sequences are different at that base
 * a strain that is different from others, ONLY because of Ns may have poor sequence quality and you should consider redoing the sequencing for that isolate.
 
@@ -106,11 +101,10 @@ The alignment file highlights an asterix (`*`) when sequences are identical at t
 choose_alignment(lib_path = "/path/to/strain/library", 
                  lib_file = 'mystrainlibrary.csv', 
                  blast_file = "/include/path/if/necessary/blast_result.csv",
-                 align_path = "/path/to/alignment/files",
-                 alignment = c("species1.clustal_num",
+                 fasta_path = "/path/to/alignment/files",
+                 fastatoalign = c("species1.clustal_num",
                                "species2.clustal_num",
-                               "species3.clustal_num"),
-                 viewinR = FALSE)
+                               "species3.clustal_num"))
 ```
 *****************
 # Concluding remarks
