@@ -4,7 +4,7 @@
 2) Blast your fasta file
 3) Read in blast results, and compile into table
 4a) Generate/update strain library and fasta file
-4b) Creates fasta file by species for ones that need sequence alignment (amalgamates strains from current ##  blast result and strain library)
+4b) Creates fasta file by species for ones that need sequence alignment (amalgamates strains from current blast result and strain library)
 5) use EMBL clustal omega sequence alignment tool to generate alignment file
 6) Update strain library based on alignment
 *****************
