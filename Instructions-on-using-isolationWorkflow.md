@@ -58,7 +58,7 @@ abif_fasta(folder = "/path/to/sanger/files/",
 *****************
 # 2) Blast your sequences
 
-Use [Blastn](https://blast.ncbi.nlm.nih.gov/Blast.cgi](https://blast.ncbi.nlm.nih.gov/Blast.cgi) to classify your sequences. Setting the database to 16S ribosomal RNA sequences (Bacteria and Archaea) helps with specificity of the search.
+Use [Blastn](https://blast.ncbi.nlm.nih.gov/Blast.cgi) to classify your sequences. Setting the database to 16S ribosomal RNA sequences (Bacteria and Archaea) helps with specificity of the search.
 Download your blast result as an XML file and save in same location as sanger files. Then using the `parse_blast()`, we can read our results and save as a csv table. Output is saved in same location as your downloaded xml file.
 
 
