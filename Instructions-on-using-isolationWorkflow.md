@@ -89,12 +89,12 @@ Note: a fasta file of your library strains is also generated because that is a u
 
 ``` {r, echo = TRUE, eval = FALSE}
 # generating strain library
-gen _strainlib(blast_file = "/include/path/if/necessary/blast_result.csv",
+gen_strainlib(blast_file = "/include/path/if/necessary/blast_result.csv",
                lib_path = "/path/to/strain/library", 
                lib_file = NULL, lib_name = 'mystrainlibrary')
 
 # updating strain library
-gen _strainlib(blast_file = "/include/path/if/necessary/blast_result.csv",
+gen_strainlib(blast_file = "/include/path/if/necessary/blast_result.csv",
                lib_path = "/path/to/strain/library", 
                lib_file = "mystrainlibrary.csv", lib_name = NULL)
 ```
